@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const path = require('path');
 
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config({ path: path.join(process.cwd(), 'frontend', '.env') });
 
 const app = express();
 
@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 mongoose.set('bufferCommands', false);
 
 // Serve static frontend files
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.use(express.static(path.join(process.cwd(), 'frontend')));
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/otokwikk';
@@ -51,12 +51,12 @@ app.use('/api/bundles', bundleRoutes);
 app.use('/api/notifications', notificationRoutes);
 
 // Serve frontend pages
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html')));
-app.get('/login', (req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'login.html')));
-app.get('/login.html', (req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'login.html')));
-app.get('/customer-dashboard*', (req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'customer.html')));
-app.get('/staff-dashboard*', (req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'staff.html')));
-app.get('/admin-dashboard*', (req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'admin.html')));
+app.get('/', (req, res) => res.sendFile(path.join(process.cwd(), 'frontend', 'index.html')));
+app.get('/login', (req, res) => res.sendFile(path.join(process.cwd(), 'frontend', 'login.html')));
+app.get('/login.html', (req, res) => res.sendFile(path.join(process.cwd(), 'frontend', 'login.html')));
+app.get('/customer-dashboard*', (req, res) => res.sendFile(path.join(process.cwd(), 'frontend', 'customer.html')));
+app.get('/staff-dashboard*', (req, res) => res.sendFile(path.join(process.cwd(), 'frontend', 'staff.html')));
+app.get('/admin-dashboard*', (req, res) => res.sendFile(path.join(process.cwd(), 'frontend', 'admin.html')));
 
 // Seed default admin account
 const User = require('./models/User');
