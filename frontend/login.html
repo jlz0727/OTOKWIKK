@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Login — Otokwikk Auto Service Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E8170D;--red-dark:#B01009;--red-light:#FF2D20;--black:#0A0A0A;--dark:#111;--dark2:#1A1A1A;--dark3:#222;--gray:#888;--gray-light:#BBB;--white:#FFF;--font-display:'Barlow Condensed',sans-serif;--font-body:'Barlow',sans-serif;--font-ui:'Rajdhani',sans-serif;--transition:0.3s cubic-bezier(0.4,0,0.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-body);background:var(--black);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.login-bg{position:fixed;inset:0;background:linear-gradient(135deg,#000 0%,#0d0d0d 40%,#1a0000 100%)}
+.login-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(232,23,13,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,23,13,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite}
+@keyframes gridMove{from{transform:translate(0,0)}to{transform:translate(60px,60px)}}
+.login-container{position:relative;z-index:10;width:100%;max-width:420px;padding:1rem}
+.login-card{background:var(--dark);border:1px solid rgba(232,23,13,0.2);overflow:hidden}
+.login-card::before{content:'';display:block;height:3px;background:linear-gradient(90deg,var(--red),var(--red-light))}
+.login-brand{text-align:center;padding:2rem 2rem 1rem}
+.logo-badge{background:transparent;border:none;border-radius:12px;padding:0;display:inline-flex}
+.logo-badge img{width:min(55vw,220px);height:auto;max-height:96px;object-fit:contain;border-radius:10px;border:none}
+.brand-sub{font-family:var(--font-display);font-size:10px;letter-spacing:3px;color:var(--gray);margin-top:8px;text-transform:uppercase}
+.login-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,0.06)}
+.login-tab{flex:1;padding:12px;text-align:center;font-family:var(--font-ui);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);background:transparent;border:none;cursor:pointer;transition:var(--transition);border-bottom:2px solid transparent}
+.login-tab.active{color:var(--red);border-bottom-color:var(--red);background:rgba(232,23,13,0.04)}
+.login-tab:hover:not(.active){color:var(--white)}
+.login-form{padding:1.5rem 2rem 2rem;display:none}
+.login-form.active{display:block}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-family:var(--font-ui);font-weight:600;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-light);margin-bottom:6px}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:4px;padding:12px 14px;color:var(--white);font-family:var(--font-body);font-size:15px;outline:none;transition:border-color var(--transition)}
+.form-input:focus{border-color:var(--red);background:rgba(232,23,13,0.04)}
+.btn-login-submit{width:100%;background:var(--red);border:none;color:var(--white);font-family:var(--font-ui);font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;padding:14px;cursor:pointer;transition:var(--transition);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-top:0.5rem}
+.btn-login-submit:hover{background:var(--red-light);transform:translateY(-2px)}
+.login-error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:13px;padding:10px;margin-bottom:1rem;display:none;border-radius:4px;font-family:var(--font-ui)}
+.back-link{display:block;text-align:center;margin-top:1.5rem;color:var(--gray);font-size:13px;text-decoration:none;transition:color var(--transition)}
+.back-link:hover{color:var(--red)}
+.login-footer{text-align:center;padding:1rem 2rem;border-top:1px solid rgba(255,255,255,0.06);font-size:11px;color:var(--gray)}
+.login-footer span{color:var(--red)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.shake{animation:shake 0.4s ease}
+.btn-login-submit[disabled]{opacity:.65;cursor:not-allowed}
+.btn-login-submit.btn-loading::after{content:' ...';font-weight:700}
+</style>
+</head>
+<body>
+<div class="login-bg"></div>
+<div class="login-grid"></div>
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo-badge"><img src="assets/logo.png" alt="Otokwikk Logo"></div>
+      <div class="brand-sub">Auto Service Center</div>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchTab('customer')">👤 Customer</button>
+      <button class="login-tab" onclick="switchTab('staff')">👨‍🔧 Staff</button>
+      <button class="login-tab" onclick="switchTab('admin')">👑 Admin</button>
+    </div>
+
+    <!-- Customer Login -->
+    <div class="login-form active" id="form-customer">
+      <div class="login-error" id="err-customer"></div>
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="c_name" placeholder="Juan dela Cruz"></div>
+      <div class="form-group"><label class="form-label">Contact Number</label><input class="form-input" id="c_contact" placeholder="09XX XXX XXXX"></div>
+      <button class="btn-login-submit" onclick="loginCustomer()">Enter Dashboard</button>
+    </div>
+
+    <!-- Staff Login -->
+    <div class="login-form" id="form-staff">
+      <div class="login-error" id="err-staff"></div>
+      <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="s_user" placeholder="staff_username"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="s_pass" type="password" placeholder="••••••••"></div>
+      <button class="btn-login-submit" onclick="loginStaff()">Sign In</button>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="login-form" id="form-admin">
+      <div class="login-error" id="err-admin"></div>
+      <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="a_user" placeholder="admin"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="a_pass" type="password" placeholder="••••••••"></div>
+      <button class="btn-login-submit" onclick="loginAdmin()">Sign In</button>
+    </div>
+
+    <a href="index.html" class="back-link">Back to Website</a>
+    <div class="login-footer">© 2025 <span>Otokwikk</span> Auto Service Center</div>
+  </div>
+</div>
+
+<script src="js/app-config.js"></script>
+<script>
+const API = window.OTOKWIKK_API_BASE_URL || (window.location.origin + '/api');
+
+function switchTab(tab) {
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById('form-' + tab).classList.add('active');
+}
+
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.style.display = 'block';
+  el.parentElement.classList.add('shake');
+  setTimeout(() => el.parentElement.classList.remove('shake'), 400);
+}
+
+async function loginCustomer() {
+  const btn = document.querySelector('#form-customer .btn-login-submit');
+  const name = document.getElementById('c_name').value.trim();
+  const contact = document.getElementById('c_contact').value.trim();
+  if (!name || !contact) { showError('err-customer', 'Please fill in all fields'); return; }
+  if (!/^\d{11}$/.test(contact)) { showError('err-customer', 'Contact number must be exactly 11 digits'); return; }
+  try {
+    btn.disabled = true; btn.classList.add('btn-loading');
+    const res = await fetch(API + '/auth/customer-login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fullName: name, contactNo: contact })
+    });
+    const data = await res.json();
+    if (data.error) { showError('err-customer', data.error); return; }
+    localStorage.setItem('otokwikk_token', data.token);
+    localStorage.setItem('otokwikk_user', JSON.stringify(data.user));
+    window.location.href = 'customer.html';
+  } catch (e) { showError('err-customer', 'Connection error. Is the server running?'); }
+  finally { btn.disabled = false; btn.classList.remove('btn-loading'); }
+}
+
+async function loginStaff() {
+  const btn = document.querySelector('#form-staff .btn-login-submit');
+  const user = document.getElementById('s_user').value.trim();
+  const pass = document.getElementById('s_pass').value;
+  if (!user || !pass) { showError('err-staff', 'Please fill in all fields'); return; }
+  try {
+    btn.disabled = true; btn.classList.add('btn-loading');
+    const res = await fetch(API + '/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: user, password: pass })
+    });
+    const data = await res.json();
+    if (data.error) { showError('err-staff', data.error); return; }
+    if (data.user.role !== 'staff') { showError('err-staff', 'Invalid staff account'); return; }
+    localStorage.setItem('otokwikk_token', data.token);
+    localStorage.setItem('otokwikk_user', JSON.stringify(data.user));
+    window.location.href = 'staff.html';
+  } catch (e) { showError('err-staff', 'Connection error'); }
+  finally { btn.disabled = false; btn.classList.remove('btn-loading'); }
+}
+
+async function loginAdmin() {
+  const btn = document.querySelector('#form-admin .btn-login-submit');
+  const user = document.getElementById('a_user').value.trim();
+  const pass = document.getElementById('a_pass').value;
+  if (!user || !pass) { showError('err-admin', 'Please fill in all fields'); return; }
+  try {
+    btn.disabled = true; btn.classList.add('btn-loading');
+    const res = await fetch(API + '/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: user, password: pass })
+    });
+    const data = await res.json();
+    if (data.error) { showError('err-admin', data.error); return; }
+    if (data.user.role !== 'admin') { showError('err-admin', 'Invalid admin account'); return; }
+    localStorage.setItem('otokwikk_token', data.token);
+    localStorage.setItem('otokwikk_user', JSON.stringify(data.user));
+    window.location.href = 'admin.html';
+  } catch (e) { showError('err-admin', 'Connection error'); }
+  finally { btn.disabled = false; btn.classList.remove('btn-loading'); }
+}
+
+// Enter key support
+document.querySelectorAll('.form-input').forEach(input => {
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const form = input.closest('.login-form');
+      form.querySelector('.btn-login-submit').click();
+    }
+  });
+});
+
+// Check if already logged in
+const token = localStorage.getItem('otokwikk_token');
+const user = JSON.parse(localStorage.getItem('otokwikk_user') || 'null');
+if (token && user) {
+  if (user.role === 'admin') window.location.href = 'admin.html';
+  else if (user.role === 'staff') window.location.href = 'staff.html';
+  else if (user.role === 'customer') window.location.href = 'customer.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Admin Dashboard — Otokwikk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-badge" style="padding:2px;border:none;background:transparent"><img src="assets/logo.png" alt="Otokwikk Logo" style="width:min(40vw,120px);height:auto;max-height:48px;object-fit:contain;border-radius:8px;border:none"></div>
+            <span class="role-tag">👑 Admin Panel</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-section="overview" onclick="navigateTo('overview')"><span
+                    class="icon">📊</span><span class="label">Overview</span></div>
+            <div class="nav-item" data-section="bookings" onclick="navigateTo('bookings');loadBookings()"><span
+                    class="icon">📋</span><span class="label">Bookings</span><span class="badge"
+                    id="pendingBadge">0</span></div>
+            <div class="nav-item" data-section="meetings" onclick="navigateTo('meetings');loadMeetings()"><span
+                    class="icon">📅</span><span class="label">Meetings</span><span class="badge" id="meetBadge">0</span>
+            </div>
+            <div class="nav-item" data-section="analytics" onclick="navigateTo('analytics');loadAnalytics()"><span
+                    class="icon">📈</span><span class="label">Analytics</span></div>
+            <div class="nav-item" data-section="staff" onclick="navigateTo('staff');loadStaff()"><span
+                    class="icon">👥</span><span class="label">Staff Accounts</span></div>
+            <div class="nav-item" data-section="services" onclick="navigateTo('services');loadServices()"><span
+                    class="icon">🔧</span><span class="label">Services</span></div>
+            <div class="nav-item" data-section="bundles" onclick="navigateTo('bundles');loadBundles()"><span
+                    class="icon">🎁</span><span class="label">Bundles</span></div>
+            <div class="nav-item" data-section="promos" onclick="navigateTo('promos');loadPromos()"><span
+                    class="icon">📢</span><span class="label">Promotions</span></div>
+            <div class="nav-item" data-section="security" onclick="navigateTo('security')"><span
+                    class="icon">🔐</span><span class="label">Security</span></div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-avatar">👑</div>
+            <div class="user-info">
+                <div class="user-name" id="adminName">Admin</div>
+                <div class="user-role">Administrator</div>
+            </div>
+            <button class="btn-logout" onclick="logout()">⬅</button>
+        </div>
+    </aside>
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+            <span
+                style="font-family:var(--font-display);font-size:18px;font-weight:900;text-transform:uppercase">Notifications</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn btn-sm btn-outline" onclick="markAllRead()">Mark All
+                    Read</button><button class="btn btn-sm btn-outline" onclick="clearNotifications()">Clear All</button><select class="form-select" id="notifTypeSelect" style="min-width:140px;height:34px;padding:0 8px"><option value="booking">Booking</option><option value="meeting">Meeting</option><option value="promo">Promo</option><option value="system">System</option></select><button class="btn btn-sm btn-outline" onclick="clearSelectedNotificationType()">Clear Type</button><button class="btn btn-sm btn-outline" onclick="toggleNotifPanel()">✕</button></div>
+        </div>
+        <div class="notif-list" id="notifList"></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="topbar">
+            <div style="display:flex;align-items:center;gap:12px">
+                <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                <div class="topbar-title">Overview</div>
+            </div>
+            <div class="topbar-actions">
+                <div class="toggle-switch"><label class="switch-label"><input type="checkbox" class="theme-toggle-checkbox" onchange="toggleTheme()"><span class="slider"></span></label></div>
+                <button class="notif-btn" onclick="toggleNotifPanel()">🔔<span class="notif-count" id="notifCount"
+                        style="display:none">0</span></button>
+            </div>
+        </div>
+        <div class="content">
+
+            <!-- OVERVIEW -->
+            <div class="page-section active" id="section-overview">
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="chart-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Recent Bookings</div>
+                        </div>
+                        <div class="panel-body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentBookings"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Recent Meetings</div>
+                        </div>
+                        <div class="panel-body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentMeetings"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOKINGS -->
+            <div class="page-section" id="section-bookings">
+                <div class="filters" id="bookingFilters">
+                    <button class="filter-chip active" onclick="filterBookings('all',this)">All</button>
+                    <button class="filter-chip" onclick="filterBookings('pending',this)">Pending</button>
+                    <button class="filter-chip" onclick="filterBookings('confirmed',this)">Confirmed</button>
+                    <button class="filter-chip" onclick="filterBookings('completed',this)">Completed</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Service & Bundle Bookings</div>
+                        <div style="display:flex;gap:8px">
+                            <input class="form-input" id="bookingSearch" placeholder="Search bookings..." oninput="loadBookings()" style="min-width:220px">
+                            <button class="btn btn-red btn-sm" onclick="openBookingModal()">+ Add Booking</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Vehicles</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEETINGS -->
+            <div class="page-section" id="section-meetings">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Meeting Requests</div>
+                        <div style="display:flex;gap:8px">
+                            <input class="form-input" id="meetingSearch" placeholder="Search meetings..." oninput="loadMeetings()" style="min-width:220px">
+                            <button class="btn btn-red btn-sm" onclick="openMeetingModal()">+ Add Meeting</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Contact</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="meetingsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS -->
+            <div class="page-section" id="section-analytics">
+                <div class="stats-grid" id="analyticsStats"></div>
+                <div class="filters" id="analyticsFilters">
+                    <button class="filter-chip active" onclick="setAnalyticsPeriod('daily',this)">Daily</button>
+                    <button class="filter-chip" onclick="setAnalyticsPeriod('weekly',this)">Weekly</button>
+                    <button class="filter-chip" onclick="setAnalyticsPeriod('monthly',this)">Monthly</button>
+                    <button class="filter-chip" onclick="setAnalyticsPeriod('yearly',this)">Yearly</button>
+                </div>
+                <div class="chart-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Accomplished Services</div>
+                        </div>
+                        <div class="panel-body" id="serviceChart"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Accomplished Bundles</div>
+                        </div>
+                        <div class="panel-body" id="bundleChart"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">AI Business Insight</div>
+                    </div>
+                    <div class="panel-body" id="aiInsight"></div>
+                </div>
+            </div>
+
+            <!-- STAFF -->
+            <div class="page-section" id="section-staff">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Staff Accounts</div><div style="display:flex;gap:8px"><input class="form-input" id="staffSearch" placeholder="Search staff..." oninput="loadStaff()" style="min-width:220px"><button class="btn btn-red btn-sm"
+                            onclick="openStaffModal()">+ Add Staff</button></div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="page-section" id="section-services">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Manage Services</div><div style="display:flex;gap:8px"><input class="form-input" id="serviceSearch" placeholder="Search services..." oninput="loadServices()" style="min-width:220px"><button class="btn btn-red btn-sm"
+                            onclick="openServiceModal()">+ Add Service</button></div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Service Name</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="servicesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUNDLES -->
+            <div class="page-section" id="section-bundles">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Manage Bundles</div><div style="display:flex;gap:8px"><input class="form-input" id="bundleSearch" placeholder="Search bundles..." oninput="loadBundles()" style="min-width:220px"><button class="btn btn-red btn-sm"
+                            onclick="openBundleModal()">+ Add Bundle</button></div>
+                    </div>
+                    <div class="panel-body">
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                            <span class="status status-pending">Drag bundles to customize arrangement</span>
+                            <button class="btn btn-sm btn-outline" onclick="saveBundleArrangement()">Save Arrangement</button>
+                        </div>
+                        <div id="bundleArrangeList" style="margin-top:10px;display:grid;gap:8px"></div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Bundle Name</th>
+                                    <th>Subtitle</th>
+                                    <th>Items</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bundlesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMOS -->
+            <div class="page-section" id="section-promos">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Promotions & Announcements</div><div style="display:flex;gap:8px"><input class="form-input" id="promoSearch" placeholder="Search announcements..." oninput="loadPromos()" style="min-width:220px"><button class="btn btn-red btn-sm"
+                            onclick="openPromoModal()">+ New Promo</button></div>
+                    </div>
+                    <div class="panel-body" id="promosGrid"></div>
+                </div>
+            </div>
+
+            <!-- SECURITY -->
+            <div class="page-section" id="section-security">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Change Admin Password</div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="cp_username"></div>
+                        <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" id="cp_current" type="password"></div>
+                        <div class="form-group"><label class="form-label">New Password</label><input class="form-input" id="cp_new" type="password"></div>
+                        <button class="btn btn-red" onclick="changeAdminPassword()">Save New Password</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="staffModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Add Staff</div><button class="modal-close"
+                    onclick="closeModal('staffModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input"
+                        id="sf_name"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Username *</label><input class="form-input"
+                            id="sf_user"></div>
+                    <div class="form-group"><label class="form-label">Password *</label><input class="form-input"
+                            id="sf_pass" type="password"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Contact No</label><input class="form-input"
+                        id="sf_contact"></div>
+                <button class="btn btn-red" style="width:100%;justify-content:center;margin-top:1rem"
+                    onclick="saveStaff()">Save Staff Account</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Add Service</div><button class="modal-close"
+                    onclick="closeModal('serviceModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label">Service Name *</label><input class="form-input"
+                        id="svc_name"></div>
+                <div class="form-group"><label class="form-label">Category</label><input class="form-input" id="svc_cat"
+                        placeholder="e.g. Detailing, Maintenance"></div>
+                <button class="btn btn-red" style="width:100%;justify-content:center;margin-top:1rem"
+                    onclick="saveService()">Add Service</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Add Booking</div><button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="service-chip admin-book-mode selected" data-mode="service" onclick="setAdminBookingMode('service')">Manual Service</button>
+                    <button type="button" class="service-chip admin-book-mode" data-mode="bundle" onclick="setAdminBookingMode('bundle')">Manual Bundle</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" id="bk_name"></div>
+                    <div class="form-group"><label class="form-label">Contact No *</label><input class="form-input" id="bk_contact"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Vehicle Type *</label><select class="form-select" id="bk_vehicle"><option value="">Select vehicle</option><optgroup label="CARS"><option>Convertible Car</option><option>Coupe/Sports Car</option><option>Hatchback Car</option><option>Jeep Car</option><option>Pick-up Car</option><option>Sedan Car</option><option>SUV Car</option><option>Van Car</option><option>Wagon Car</option></optgroup><optgroup label="MOTORCYCLES"><option>ATV Motorcycle</option><option>Cruiser/Chopper Motorcycle</option><option>Off-road/Trail Motorcycle</option><option>Scooter Motorcycle</option><option>Touring/Sports Bike Motorcycle</option><option>Underbone Motorcycle</option></optgroup></select></div>
+                    <div class="form-group" id="bk_service_wrap"><label class="form-label">Service Type *</label><select class="form-select" id="bk_service"></select></div>
+                </div>
+                <div class="form-group" id="bk_bundle_wrap" style="display:none"><label class="form-label">Bundle Type *</label><select class="form-select" id="bk_bundle"><option value="">Select bundle</option><option>Daily Bundle</option><option>Weekly Bundle</option><option>Monthly Bundle</option><option>Otokwikk Special</option></select></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-input" id="bk_date" onchange="loadAdminBookingSlots()"></div>
+                    <div class="form-group"><label class="form-label">Time *</label><select class="form-select" id="bk_time"><option value="">Select time</option></select></div>
+                </div>
+                <button class="btn btn-red" style="width:100%;justify-content:center" onclick="saveManualBooking()">Save Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="meetingModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Add Meeting</div><button class="modal-close" onclick="closeModal('meetingModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" id="mt_name"></div>
+                    <div class="form-group"><label class="form-label">Email *</label><input class="form-input" id="mt_gmail" placeholder="sample@email.com"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Contact No *</label><input class="form-input" id="mt_contact"></div>
+                    <div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-input" id="mt_date" onchange="loadAdminMeetingSlots()"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Time *</label><select class="form-select" id="mt_time"><option value="">Select time</option></select></div>
+                <div class="form-group"><label class="form-label">Message (Optional)</label><textarea class="form-textarea" id="mt_message" placeholder="Notes for this meeting request"></textarea></div>
+                <button class="btn btn-red" style="width:100%;justify-content:center" onclick="saveManualMeeting()">Save Meeting</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bundleModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Add Bundle</div><button class="modal-close" onclick="closeModal('bundleModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label">Bundle Name *</label><input class="form-input" id="bd_name"></div>
+                <div class="form-group"><label class="form-label">Subtitle</label><input class="form-input" id="bd_subtitle" placeholder="Perfect for frequent riders"></div>
+                <div class="form-group"><label class="form-label">Items (comma-separated)</label><textarea class="form-textarea" id="bd_items" placeholder="Premium Carwash, All Shine, Premium Hand Wax"></textarea></div>
+                <button class="btn btn-red" style="width:100%;justify-content:center" onclick="saveBundle()">Save Bundle</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="promoModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">New Promotion</div><button class="modal-close"
+                    onclick="closeModal('promoModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label">Title *</label><input class="form-input"
+                        id="pm_title"></div>
+                <div class="form-group"><label class="form-label">Tag</label><input class="form-input" id="pm_tag"
+                        placeholder="e.g. Limited Time, Bundle Deal"></div>
+                <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea"
+                        id="pm_desc"></textarea></div>
+                <div class="form-group"><label class="form-label">Image (optional)</label><input class="form-input" id="pm_image" type="file" accept="image/*"></div>
+                <button class="btn btn-red" style="width:100%;justify-content:center;margin-top:1rem"
+                    onclick="savePromo()">Publish Promotion</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app-config.js"></script>
+    <script src="js/dashboard-common.js"></script>
+    <script src="js/emailjs-notifications.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

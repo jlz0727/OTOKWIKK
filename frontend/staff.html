@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Staff Dashboard — Otokwikk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-badge" style="padding:2px;border:none;background:transparent"><img src="assets/logo.png" alt="Otokwikk Logo" style="width:min(40vw,120px);height:auto;max-height:48px;object-fit:contain;border-radius:8px;border:none"></div>
+    <span class="role-tag">👨‍🔧 Staff Dashboard</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-section="bookings" onclick="navigateTo('bookings');loadBookings()"><span class="icon">📋</span><span class="label">Bookings</span><span class="badge" id="pendingBadge">0</span></div>
+    <div class="nav-item" data-section="meetings" onclick="navigateTo('meetings');loadMeetings()"><span class="icon">📅</span><span class="label">Meetings</span></div>
+    <div class="nav-item" data-section="promos" onclick="navigateTo('promos');loadPromos()"><span class="icon">📢</span><span class="label">Announcements</span></div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-avatar">👨‍🔧</div>
+    <div class="user-info"><div class="user-name" id="staffName">Staff</div><div class="user-role">Staff Member</div></div>
+    <button class="btn-logout" onclick="logout()">⬅</button>
+  </div>
+</aside>
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header"><span style="font-family:var(--font-display);font-size:18px;font-weight:900;text-transform:uppercase">Notifications</span><div><button class="btn btn-sm btn-outline" onclick="markAllRead()">Mark Read</button> <button class="btn btn-sm btn-outline" onclick="toggleNotifPanel()">✕</button></div></div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px"><button class="mobile-toggle" onclick="toggleSidebar()">☰</button><div class="topbar-title">Bookings</div></div>
+    <div class="topbar-actions"><div class="toggle-switch"><label class="switch-label"><input type="checkbox" class="theme-toggle-checkbox" onchange="toggleTheme()"><span class="slider"></span></label></div><button class="notif-btn" onclick="toggleNotifPanel()">🔔<span class="notif-count" id="notifCount" style="display:none">0</span></button></div>
+  </div>
+  <div class="content">
+
+<div class="page-section active" id="section-bookings">
+  <div class="filters" id="bookingFilters">
+    <button class="filter-chip active" onclick="filterB('all',this)">All</button>
+    <button class="filter-chip" onclick="filterB('pending',this)">Pending</button>
+    <button class="filter-chip" onclick="filterB('confirmed',this)">Confirmed</button>
+    <button class="filter-chip" onclick="filterB('completed',this)">Completed</button>
+  </div>
+  <div class="panel"><div class="panel-header"><div class="panel-title">Service Bookings</div><div style="display:flex;gap:8px"><input class="form-input" id="bookingSearch" placeholder="Search bookings..." oninput="loadBookings()" style="min-width:220px"><button class="btn btn-red btn-sm" onclick="openStaffBookingModal()">+ Add Booking</button></div></div>
+    <div class="panel-body"><table class="data-table"><thead><tr><th>Customer</th><th>Contact</th><th>Vehicles & Services</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingsTable"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page-section" id="section-meetings">
+  <div class="panel"><div class="panel-header"><div class="panel-title">Meeting Requests</div><input class="form-input" id="meetingSearch" placeholder="Search meetings..." oninput="loadMeetings()" style="min-width:220px"></div>
+    <div class="panel-body"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Contact</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="meetingsTable"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page-section" id="section-promos">
+  <div class="panel"><div class="panel-header"><div class="panel-title">Post Announcement</div><div style="display:flex;gap:8px"><input class="form-input" id="promoSearch" placeholder="Search announcements..." oninput="loadPromos()" style="min-width:220px"><button class="btn btn-red btn-sm" onclick="document.getElementById('promoModal').classList.add('open')">+ New Post</button></div></div>
+    <div class="panel-body" id="promosGrid"></div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="promoModal"><div class="modal-box">
+  <div class="modal-header"><div class="modal-title">New Announcement</div><button class="modal-close" onclick="document.getElementById('promoModal').classList.remove('open')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Title *</label><input class="form-input" id="pm_title"></div>
+    <div class="form-group"><label class="form-label">Tag</label><input class="form-input" id="pm_tag" placeholder="e.g. Announcement"></div>
+    <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="pm_desc"></textarea></div>
+    <div class="form-group"><label class="form-label">Image (optional)</label><input class="form-input" id="pm_image" type="file" accept="image/*"></div>
+    <button class="btn btn-red" style="width:100%;justify-content:center;margin-top:1rem" onclick="savePromo()">Publish</button>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="bookingModal"><div class="modal-box">
+  <div class="modal-header"><div class="modal-title">Add Booking</div><button class="modal-close" onclick="document.getElementById('bookingModal').classList.remove('open')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-group" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="service-chip staff-book-mode selected" data-mode="service" onclick="setStaffBookingMode('service')">Manual Service</button>
+      <button type="button" class="service-chip staff-book-mode" data-mode="bundle" onclick="setStaffBookingMode('bundle')">Manual Bundle</button>
+    </div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" id="bk_name"></div><div class="form-group"><label class="form-label">Contact *</label><input class="form-input" id="bk_contact"></div></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Vehicle Type *</label><select class="form-select" id="bk_vehicle"><option value="">Select vehicle</option><optgroup label="CARS"><option>Convertible Car</option><option>Coupe/Sports Car</option><option>Hatchback Car</option><option>Jeep Car</option><option>Pick-up Car</option><option>Sedan Car</option><option>SUV Car</option><option>Van Car</option><option>Wagon Car</option></optgroup><optgroup label="MOTORCYCLES"><option>ATV Motorcycle</option><option>Cruiser/Chopper Motorcycle</option><option>Off-road/Trail Motorcycle</option><option>Scooter Motorcycle</option><option>Touring/Sports Bike Motorcycle</option><option>Underbone Motorcycle</option></optgroup></select></div><div class="form-group" id="bk_service_wrap"><label class="form-label">Service Type *</label><select class="form-select" id="bk_service"></select></div></div>
+    <div class="form-group" id="bk_bundle_wrap" style="display:none"><label class="form-label">Bundle Type *</label><select class="form-select" id="bk_bundle"><option value="">Select bundle</option><option>Daily Bundle</option><option>Weekly Bundle</option><option>Monthly Bundle</option><option>Otokwikk Special</option></select></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-input" id="bk_date" onchange="loadStaffBookingSlots()"></div><div class="form-group"><label class="form-label">Time *</label><select class="form-select" id="bk_time"><option value="">Select time</option></select></div></div>
+    <button class="btn btn-red" style="width:100%;justify-content:center" onclick="saveManualBooking()">Save Booking</button>
+  </div>
+</div></div>
+
+<script src="js/app-config.js"></script>
+<script src="js/dashboard-common.js"></script>
+<script>
+if (!checkAuth('staff')) throw 'Not authorized';
+document.getElementById('staffName').textContent = CURRENT_USER.fullName || 'Staff';
+loadBookings(); loadNotifications();
+
+let bFilter = 'all';
+let staffBookingMode = 'service';
+const STAFF_DEFAULT_SERVICES = ['Acid Rain Removal','All Shine','Buffing','Ceramic Coating','Change Oil','Diagnostic Scanning','Engine Steamed Wash','Exterior Detailing','Headlight Restoration','Interior Detailing','PMS','PPF','Premium Carwash','Premium Hand Wax'];
+document.getElementById('bk_service').innerHTML = '<option value="">Select service</option>' + STAFF_DEFAULT_SERVICES.map((s) => `<option>${s}</option>`).join('');
+let staffServices = [...STAFF_DEFAULT_SERVICES];
+let staffBundles = ['Daily Bundle', 'Weekly Bundle', 'Monthly Bundle', 'Otokwikk Special'];
+async function refreshStaffOptions() {
+  try {
+    const services = await api('/services');
+    if (Array.isArray(services) && services.length) staffServices = services.map((s) => s.name).filter(Boolean);
+  } catch (e) {}
+  try {
+    const bundles = await api('/bundles');
+    if (Array.isArray(bundles) && bundles.length) staffBundles = bundles.map((b) => b.name).filter(Boolean);
+  } catch (e) {}
+  document.getElementById('bk_service').innerHTML = '<option value="">Select service</option>' + staffServices.map((s) => `<option>${s}</option>`).join('');
+  document.getElementById('bk_bundle').innerHTML = '<option value="">Select bundle</option>' + staffBundles.map((b) => `<option>${b}</option>`).join('');
+}
+function openStaffBookingModal() {
+  document.getElementById('bookingModal').classList.add('open');
+  refreshStaffOptions();
+}
+function setStaffBookingMode(mode) {
+  staffBookingMode = mode;
+  document.querySelectorAll('.staff-book-mode').forEach((btn) => btn.classList.toggle('selected', btn.dataset.mode === mode));
+  document.getElementById('bk_service_wrap').style.display = mode === 'service' ? 'block' : 'none';
+  document.getElementById('bk_bundle_wrap').style.display = mode === 'bundle' ? 'block' : 'none';
+}
+async function loadStaffBookingSlots() {
+  const dateVal = document.getElementById('bk_date').value;
+  const slots = ['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM','9:00 PM','10:00 PM'];
+  let counts = {};
+  if (dateVal) {
+    try { counts = await api('/bookings/slots/' + new Date(dateVal).toDateString()); } catch (e) {}
+  }
+  document.getElementById('bk_time').innerHTML = '<option value="">Select time</option>' + slots.filter((s) => (counts[s] || 0) < 3).map((s) => `<option>${s}</option>`).join('');
+}
+function filterB(s, el) {
+  bFilter = s;
+  document.querySelectorAll('#bookingFilters .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active'); loadBookings();
+}
+
+async function loadBookings() {
+  try {
+    const url = bFilter === 'all' ? '/bookings' : '/bookings?status=' + bFilter;
+    const bookings = await api(url);
+    const search = document.getElementById('bookingSearch')?.value?.trim().toLowerCase() || '';
+    const filtered = bookings.filter((b) => !search || [b.fullName, b.contactNo, b.date, b.time, b.status].join(' ').toLowerCase().includes(search));
+    document.getElementById('pendingBadge').textContent = bookings.filter(b=>b.status==='pending').length;
+    document.getElementById('bookingsTable').innerHTML = filtered.map(b => {
+      const v = (b.vehicles||[]).map(v=>`${v.vehicleType}: ${(v.services||[]).join(', ')||v.bundle||'N/A'}`).join('<br>');
+      const acts = [];
+      if(b.status==='pending') acts.push(`<button class="btn btn-sm btn-green" onclick="upB('${b._id}','confirmed')">Accept</button><button class="btn btn-sm btn-danger" onclick="upB('${b._id}','rejected')">Reject</button>`);
+      if(b.status==='confirmed') acts.push(`<button class="btn btn-sm btn-blue" onclick="upB('${b._id}','waiting')">→ Waiting</button>`);
+      if(b.status==='waiting') acts.push(`<button class="btn btn-sm btn-blue" onclick="upB('${b._id}','washing')">→ Washing</button>`);
+      if(b.status==='washing') acts.push(`<button class="btn btn-sm btn-blue" onclick="upB('${b._id}','drying')">→ Drying</button>`);
+      if(b.status==='drying') acts.push(`<button class="btn btn-sm btn-green" onclick="upB('${b._id}','completed')">→ Complete</button>`);
+      acts.push(`<button class="btn btn-sm btn-danger" onclick="delB('${b._id}')">Delete</button>`);
+      return `<tr><td class="name">${b.fullName}</td><td>${b.contactNo}</td><td style="font-size:11px">${v||'N/A'}</td><td>${b.date}</td><td>${b.time}</td><td><span class="${statusClass(b.status)}">${b.status}</span></td><td><div style="display:flex;gap:4px;flex-wrap:wrap">${acts.join('')}</div></td></tr>`;
+    }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--gray)">No bookings</td></tr>';
+  } catch(e) { console.log(e); }
+}
+
+async function upB(id, status) {
+  const btn = document.activeElement;
+  try {
+    setButtonLoading(btn, true);
+    await api('/bookings/'+id, { method:'PATCH', body:JSON.stringify({status}) });
+    showToast('Status → '+status); loadBookings();
+  } finally { setButtonLoading(btn, false); }
+}
+async function delB(id) {
+  if (!confirm('Delete this booking?')) return;
+  const btn = document.activeElement;
+  try {
+    setButtonLoading(btn, true);
+    await api('/bookings/' + id, { method:'DELETE' });
+    showToast('Booking deleted','🗑');
+    loadBookings();
+  } finally { setButtonLoading(btn, false); }
+}
+async function saveManualBooking() {
+  const btn = document.activeElement;
+  const fullName = document.getElementById('bk_name').value.trim();
+  const contactNo = document.getElementById('bk_contact').value.trim();
+  const vehicleType = document.getElementById('bk_vehicle').value.trim();
+  const bundle = document.getElementById('bk_bundle').value.trim();
+  const service = document.getElementById('bk_service').value.trim();
+  const services = service ? [service] : [];
+  const dateInput = document.getElementById('bk_date').value;
+  const time = document.getElementById('bk_time').value.trim();
+  if (!fullName || !contactNo || !vehicleType || !dateInput || !time) return alert('Please fill required fields');
+  if (!isValidContactNo(contactNo)) return alert('Contact number must be exactly 11 digits');
+  if (staffBookingMode === 'service' && !services.length) return alert('Please select a service type');
+  if (staffBookingMode === 'bundle' && !bundle) return alert('Please select a bundle type');
+  try {
+    setButtonLoading(btn, true);
+    await api('/bookings/internal', { method:'POST', body:JSON.stringify({ fullName, contactNo, date: new Date(dateInput).toDateString(), time, vehicles:[{ vehicleType, bundle: staffBookingMode === 'bundle' ? bundle : '', services: staffBookingMode === 'service' ? services : [] }] }) });
+    document.getElementById('bookingModal').classList.remove('open');
+    showToast('Booking added and auto-confirmed');
+    loadBookings();
+  } catch (e) {
+    alert(e?.message || 'Failed to save booking');
+  } finally { setButtonLoading(btn, false); }
+}
+
+async function loadMeetings() {
+  try {
+    const meetings = await api('/meetings');
+    const search = document.getElementById('meetingSearch')?.value?.trim().toLowerCase() || '';
+    const filtered = meetings.filter((m) => !search || [m.fullName, m.gmail, m.contactNo, m.date, m.time, m.status].join(' ').toLowerCase().includes(search));
+    document.getElementById('meetingsTable').innerHTML = filtered.map(m => `<tr>
+      <td class="name">${m.fullName}</td><td>${m.gmail}</td><td>${m.contactNo}</td>
+      <td>${m.date}</td><td>${m.time}</td>
+      <td><span class="${statusClass(m.status)}">${m.status}</span></td>
+      <td><div style="display:flex;gap:4px"><span style="font-size:11px;color:var(--gray)">Admin approval required</span></div></td></tr>`
+    ).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--gray)">No meetings</td></tr>';
+  } catch(e) { console.log(e); }
+}
+
+let promoCache = [];
+async function loadPromos() {
+  try {
+    const promos = await api('/promos/all');
+    promoCache = promos;
+    const search = document.getElementById('promoSearch')?.value?.trim().toLowerCase() || '';
+    const filtered = promos.filter((p) => !search || [p.title, p.tag, p.description].join(' ').toLowerCase().includes(search));
+    document.getElementById('promosGrid').innerHTML = filtered.map(p => `
+      <div class="promo-card-dash">${p.imageData ? `<img src="${p.imageData}" class="promo-card-img" alt="${p.title}">` : `<div class="promo-card-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--red);opacity:0.3">📢</div>`}
+        <div class="promo-card-body"><div class="promo-card-tag">${p.tag}</div><div class="promo-card-title">${p.title}</div><div class="promo-card-desc">${p.description}</div>
+        <div style="margin-top:8px;display:flex;gap:4px">
+          <button class="btn btn-sm btn-outline" onclick="editPromoById('${p._id}')">Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deletePromo('${p._id}')">Delete</button>
+        </div></div>
+      </div>`).join('') || '<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-text">No announcements</div></div>';
+  } catch(e) { console.log(e); }
+}
+
+let editingPromoId = null;
+function editPromoById(id) {
+  const promo = promoCache.find((item) => item._id === id);
+  if (!promo) return;
+  editPromo(promo._id, promo.title, promo.tag || '', promo.description);
+}
+
+function editPromo(id, title, tag, desc) {
+  editingPromoId = id;
+  document.getElementById('pm_title').value = title;
+  document.getElementById('pm_tag').value = tag;
+  document.getElementById('pm_desc').value = desc;
+  document.getElementById('promoModal').classList.add('open');
+}
+
+async function savePromo() {
+  const btn = document.activeElement;
+  const t = document.getElementById('pm_title').value.trim();
+  const tag = document.getElementById('pm_tag').value.trim();
+  const d = document.getElementById('pm_desc').value.trim();
+  if(!t||!d){alert('Fill required fields');return;}
+  const imageInput = document.getElementById('pm_image');
+  let imageData = '';
+  if (imageInput?.files?.[0]) {
+    imageData = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(imageInput.files[0]);
+    });
+  }
+  const payload = {title:t,tag:tag||'Announcement',description:d};
+  if (imageData) payload.imageData = imageData;
+  try {
+    setButtonLoading(btn, true);
+    if (editingPromoId) {
+      await api('/promos/' + editingPromoId,{method:'PATCH',body:JSON.stringify(payload)});
+    } else {
+      await api('/promos',{method:'POST',body:JSON.stringify(payload)});
+    }
+    document.getElementById('promoModal').classList.remove('open');
+    showToast(editingPromoId ? 'Announcement updated' : 'Announcement posted'); loadPromos();
+    editingPromoId = null;
+    document.getElementById('pm_title').value='';document.getElementById('pm_tag').value='';document.getElementById('pm_desc').value=''; if (imageInput) imageInput.value = '';
+  } catch (e) {
+    alert(e?.message || 'Failed to save announcement');
+  } finally { setButtonLoading(btn, false); }
+}
+async function deletePromo(id) {
+  if (!confirm('Delete this announcement?')) return;
+  const btn = document.activeElement;
+  try {
+    setButtonLoading(btn, true);
+    await api('/promos/' + id, { method: 'DELETE' });
+    showToast('Announcement deleted', '🗑');
+    loadPromos();
+  } finally { setButtonLoading(btn, false); }
+}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')})});
+setInterval(() => {
+  if (document.getElementById('section-bookings').classList.contains('active')) loadBookings();
+  if (document.getElementById('section-meetings').classList.contains('active')) loadMeetings();
+  if (document.getElementById('section-promos').classList.contains('active')) loadPromos();
+  refreshStaffOptions();
+}, 3000);
+</script>
+</body>
+</html>

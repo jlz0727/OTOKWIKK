@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Otokwikk Auto Service Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/homepage.css">
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo"><img src="assets/logo.png" alt="Otokwikk Logo"><p>Every car wash at Otokwikk comes with a FREE Back-to-Zero Disinfection</p></div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileNav()"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="closeMobileNav()">Services</a><a href="#bundles" onclick="closeMobileNav()">Bundles</a>
+  <a href="#vehicles" onclick="closeMobileNav()">Vehicles</a><a href="#why" onclick="closeMobileNav()">Why Us</a>
+  <a href="#promos" onclick="closeMobileNav()">Promos</a><a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="login.html" style="color:var(--red)">Login</a>
+</nav>
+
+<header id="header">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><div><div class="nav-logo-badge" style="padding:2px;border:none;background:transparent"><img src="assets/logo.png" alt="Otokwikk Logo" style="width:min(44vw,124px);height:auto;max-height:50px;object-fit:contain;border-radius:8px;border:none"></div><span class="nav-logo-sub">Auto Service Center</span></div></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a><a href="#bundles">Bundles</a><a href="#vehicles">Vehicles</a>
+      <a href="#why">Why Us</a><a href="#promos">Promos</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="toggle-switch"><label class="switch-label"><input id="themeToggle" type="checkbox" class="checkbox" onchange="toggleTheme()"><span class="slider"></span></label></div>
+      <a href="login.html" class="btn-login">Login</a>
+    </div>
+    <button class="hamburger" onclick="openMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="hero-bg-grid"></div><div class="hero-diagonal"></div><div class="hero-accent-line"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Premium Auto Care</div>
+      <h1 class="hero-title"><span class="line1">Drive in</span><span class="line2">Spotless.</span><span class="line3">Drive out perfect.</span></h1>
+      <p class="hero-desc">Otokwikk Auto Service Center delivers professional carwash, detailing, and maintenance services with speed, precision, and care.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="login.html">Book a Service</a>
+        <a class="btn-secondary" href="login.html">Avail Bundle Service</a>
+        <a href="#services" class="btn-secondary">View Services</a>
+      </div>
+      <p style="margin-top:1rem;color:var(--gray-light);max-width:820px;line-height:1.7">Every car wash at Otokwikk comes with a <strong style="color:var(--red)">FREE Back-to-Zero Disinfection</strong> — no promo, just our commitment to your car's cleanliness and safety. Drive in today and experience the difference.</p>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num" data-count="1000">0</div><div class="hero-stat-label">Vehicles Served+</div></div>
+        <div><div class="hero-stat-num" data-count="14">0</div><div class="hero-stat-label">Services Offered</div></div>
+        <div><div class="hero-stat-num" data-count="4">0</div><div class="hero-stat-label">Bundle Packages</div></div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<div class="marquee-strip"><div class="marquee-inner">
+  <div class="marquee-item">Premium Carwash</div><div class="marquee-item">Interior Detailing</div><div class="marquee-item">Exterior Detailing</div><div class="marquee-item">Ceramic Coating</div><div class="marquee-item">Engine Steam Wash</div><div class="marquee-item">PPF</div><div class="marquee-item">Headlight Restoration</div><div class="marquee-item">Change Oil</div><div class="marquee-item">Diagnostic Scanning</div><div class="marquee-item">Acid Rain Removal</div><div class="marquee-item">Buffing</div><div class="marquee-item">All Shine</div>
+  <div class="marquee-item">Premium Carwash</div><div class="marquee-item">Interior Detailing</div><div class="marquee-item">Exterior Detailing</div><div class="marquee-item">Ceramic Coating</div><div class="marquee-item">Engine Steam Wash</div><div class="marquee-item">PPF</div><div class="marquee-item">Headlight Restoration</div><div class="marquee-item">Change Oil</div><div class="marquee-item">Diagnostic Scanning</div><div class="marquee-item">Acid Rain Removal</div><div class="marquee-item">Buffing</div><div class="marquee-item">All Shine</div>
+</div></div>
+
+<section id="services"><div class="section-inner">
+  <div class="services-header"><div>
+    <div class="section-label reveal">Our Services</div>
+    <h2 class="section-title reveal">What We<br><span style="color:var(--red)">Offer</span></h2>
+  </div><p class="section-sub reveal">From a quick exterior wash to full ceramic coating — we handle every vehicle with expert care.</p></div>
+  <div class="services-grid reveal">
+    <div class="service-card"><div class="service-icon">🌧</div><div class="service-name">Acid Rain Removal</div><div class="service-tag">Paint Protection</div></div>
+    <div class="service-card"><div class="service-icon">✨</div><div class="service-name">All Shine</div><div class="service-tag">Detailing</div></div>
+    <div class="service-card"><div class="service-icon">💎</div><div class="service-name">Buffing</div><div class="service-tag">Paint Correction</div></div>
+    <div class="service-card"><div class="service-icon">🔶</div><div class="service-name">Ceramic Coating</div><div class="service-tag">Paint Protection</div></div>
+    <div class="service-card"><div class="service-icon">🛢</div><div class="service-name">Change Oil</div><div class="service-tag">Maintenance</div></div>
+    <div class="service-card"><div class="service-icon">🔍</div><div class="service-name">Diagnostic Scanning</div><div class="service-tag">Inspection</div></div>
+    <div class="service-card"><div class="service-icon">💨</div><div class="service-name">Engine Steamed Wash</div><div class="service-tag">Engine Care</div></div>
+    <div class="service-card"><div class="service-icon">🪞</div><div class="service-name">Exterior Detailing</div><div class="service-tag">Detailing</div></div>
+    <div class="service-card"><div class="service-icon">💡</div><div class="service-name">Headlight Restoration</div><div class="service-tag">Lighting</div></div>
+    <div class="service-card"><div class="service-icon">🛋</div><div class="service-name">Interior Detailing</div><div class="service-tag">Interior Care</div></div>
+    <div class="service-card"><div class="service-icon service-icon-text">PMS</div><div class="service-name">PMS</div><div class="service-tag">Maintenance</div></div>
+    <div class="service-card"><div class="service-icon">🛡</div><div class="service-name">PPF</div><div class="service-tag">Paint Protection</div></div>
+    <div class="service-card"><div class="service-icon">🚿</div><div class="service-name">Premium Carwash</div><div class="service-tag">Wash</div></div>
+    <div class="service-card"><div class="service-icon">🖐</div><div class="service-name">Premium Hand Wax</div><div class="service-tag">Waxing</div></div>
+  </div>
+</div></section>
+
+<section id="bundles"><div class="section-inner">
+  <div class="section-label reveal">Bundle Packages</div>
+  <h2 class="section-title reveal">Save More<br><span style="color:var(--red)">With Bundles</span></h2>
+  <div class="bundles-grid">
+    <div class="bundle-card reveal"><div class="bundle-period">Daily</div><div class="bundle-subtitle">Perfect for frequent riders</div><ul class="bundle-services"><li>Premium Carwash</li><li>All Shine</li><li>Premium Hand Wax</li></ul><a class="btn-bundle" href="login.html">Book Now</a></div>
+    <div class="bundle-card reveal"><div class="bundle-period">Weekly</div><div class="bundle-subtitle">Keep it consistently clean</div><ul class="bundle-services"><li>Premium Carwash</li><li>All Shine</li><li>Premium Hand Wax</li><li>Engine Steam Cleaning</li><li>Car Scent</li></ul><a class="btn-bundle" href="login.html">Book Now</a></div>
+    <div class="bundle-card reveal"><div class="bundle-period">Monthly</div><div class="bundle-subtitle">Deep monthly refresh</div><ul class="bundle-services"><li>Premium Carwash</li><li>All Shine</li><li>Asphalt Removal</li><li>Engine Steam Cleaning</li><li>Mags Deep Cleaning</li><li>Acid Rain Removal</li></ul><a class="btn-bundle" href="login.html">Book Now</a></div>
+    <div class="bundle-card featured reveal"><div class="bundle-badge">Best Value</div><div class="bundle-period" style="color:var(--red)">Otokwikk<br>Special</div><div class="bundle-subtitle">The ultimate package</div><ul class="bundle-services"><li>Premium Carwash</li><li>All Shine</li><li>Engine Steam Cleaning</li><li>Acid Rain Removal</li><li>Interior Detailing</li><li>Exterior Detailing</li><li>Headlight Restoration</li><li>Car Scent</li></ul><a class="btn-bundle" href="login.html">Book Now</a></div>
+  </div>
+</div></section>
+
+<section id="vehicles"><div class="section-inner">
+  <div class="section-label reveal">Fleet Support</div>
+  <h2 class="section-title reveal">We Service<br><span style="color:var(--red)">All Vehicles</span></h2>
+  <div class="vehicles-tabs" style="margin-top:2rem">
+    <button class="vtab active" onclick="switchVehicleTab('car',this)">🚗 Cars</button>
+    <button class="vtab" onclick="switchVehicleTab('moto',this)">🏍 Motorcycles</button>
+  </div>
+  <div class="vehicle-tab-content active" id="vtab-car">
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1625326943089-77fe44e0c220?auto=format&fit=crop&w=720&q=80" alt="Convertible"><div class="vehicle-name">Convertible</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1680552413640-02c1a5e85de8?auto=format&fit=crop&w=720&q=80" alt="Coupe Sports"><div class="vehicle-name">Coupe / Sports</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1714225317039-d685f0e1cd38?auto=format&fit=crop&w=720&q=80" alt="Hatchback"><div class="vehicle-name">Hatchback</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=720&q=80" alt="Pick-up Truck"><div class="vehicle-name">Pick-up</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1654554584641-1266def1cd14?auto=format&fit=crop&w=720&q=80" alt="Sedan"><div class="vehicle-name">Sedan</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1650959818516-03d68079f9a0?auto=format&fit=crop&w=720&q=80" alt="SUV"><div class="vehicle-name">SUV</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1641199788912-9a7385a35c82?auto=format&fit=crop&w=720&q=80" alt="Van"><div class="vehicle-name">Van</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1680843274944-40433b411e2b?auto=format&fit=crop&w=720&q=80" alt="Wagon"><div class="vehicle-name">Wagon</div></div>
+  </div>
+  <div class="vehicle-tab-content" id="vtab-moto">
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1588673845727-d6499f7fa6ba?auto=format&fit=crop&w=720&q=80" alt="ATV Motorcycle"><div class="vehicle-name">ATV</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=720&q=80" alt="Cruiser Motorcycle"><div class="vehicle-name">Cruiser / Chopper</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1525013066836-c6090f0ad9d8?auto=format&fit=crop&w=720&q=80" alt="Off-road Motorcycle"><div class="vehicle-name">Off-road / Trail</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1628798211398-29d5c9773fbd?auto=format&fit=crop&w=720&q=80" alt="Scooter Motorcycle"><div class="vehicle-name">Scooter</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1628798495451-31723c9acdec?auto=format&fit=crop&w=720&q=80" alt="Touring Motorcycle"><div class="vehicle-name">Touring / Sports</div></div>
+    <div class="vehicle-item"><img class="vehicle-ico" src="https://images.unsplash.com/photo-1776253048897-989aeb62bc6b?auto=format&fit=crop&w=720&q=80" alt="Underbone Motorcycle"><div class="vehicle-name">Underbone</div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="section-inner">
+  <div class="section-label reveal">Why Otokwikk</div>
+  <h2 class="section-title reveal">Built for<br><span style="color:var(--red)">Excellence</span></h2>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-num">01</div><div class="why-icon">⚡</div><div class="why-title">Fast & Kwikk Service</div><div class="why-text">We respect your time. Speed without sacrificing quality.</div></div>
+    <div class="why-card reveal"><div class="why-num">02</div><div class="why-icon">🛡</div><div class="why-title">Professional Staff</div><div class="why-text">Trained technicians handle every vehicle with expertise.</div></div>
+    <div class="why-card reveal"><div class="why-num">03</div><div class="why-icon">📅</div><div class="why-title">Smart Scheduling</div><div class="why-text">Book online 24/7. Smart calendar guarantees your slot.</div></div>
+    <div class="why-card reveal"><div class="why-num">04</div><div class="why-icon">🤖</div><div class="why-title">AI-Powered Assistance</div><div class="why-text">Gemini AI chatbot answers questions and guides your booking.</div></div>
+    <div class="why-card reveal"><div class="why-num">05</div><div class="why-icon">📊</div><div class="why-title">Transparent Tracking</div><div class="why-text">Track your service in real-time: Waiting → Washing → Drying → Done.</div></div>
+    <div class="why-card reveal"><div class="why-num">06</div><div class="why-icon">💰</div><div class="why-title">Bundle Savings</div><div class="why-text">Save more with curated bundle packages.</div></div>
+  </div>
+</div></section>
+
+<section id="promos"><div class="section-inner">
+  <div class="section-label reveal">Announcements</div>
+  <h2 class="section-title reveal">Latest<br><span style="color:var(--red)">Promos</span></h2>
+  <div class="promo-grid" id="promoGrid"></div>
+</div></section>
+
+<section id="contact"><div class="section-inner"><div class="contact-grid">
+  <div>
+    <div class="section-label reveal">Get in Touch</div>
+    <h2 class="section-title reveal">Contact<br><span style="color:var(--red)">Information</span></h2>
+    <ul class="contact-info-list">
+      <li class="contact-info-item reveal"><div class="contact-icon">📍</div><div><div class="contact-detail-label">Location</div><div class="contact-detail-val">77 General Tinio Street Morning Breeze Subdivision, South Caloocan, Philippines</div></div></li>
+      <li class="contact-info-item reveal"><div class="contact-icon">📞</div><div><div class="contact-detail-label">Phone</div><div class="contact-detail-val">09959944834</div></div></li>
+      <li class="contact-info-item reveal"><div class="contact-icon">🕐</div><div><div class="contact-detail-label">Business Hours</div><div class="contact-detail-val">Mon–Sun, 8AM – 10PM</div></div></li>
+      <li class="contact-info-item reveal"><div class="contact-icon">🌐</div><div><div class="contact-detail-label">Socials</div><div class="contact-detail-val"><a href="https://www.facebook.com/profile.php?id=61572528405228" target="_blank" rel="noopener">Facebook</a> • <a href="https://www.instagram.com/otokwikk_southcaloocan?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a></div></div></li>
+    </ul>
+  </div>
+  <div class="reveal"><div class="meeting-box">
+    <div style="font-size:2rem;margin-bottom:1rem">📅</div>
+    <div class="meeting-box-title">Schedule a Meeting</div>
+    <div class="meeting-box-desc">Book a consultation or confirmation meeting with our staff.</div>
+    <div class="meeting-hours">Meeting slots: 8:00 AM – 6:00 PM only</div>
+    <a class="btn-meeting" href="login.html">Book a Meeting</a>
+  </div></div>
+</div></div></section>
+
+<footer id="footer"><div class="footer-inner">
+  <div class="footer-top">
+    <div class="footer-brand"><div class="footer-logo-badge" style="background:transparent;border:none;padding:0"><img src="assets/logo.png" alt="Otokwikk Logo" style="width:min(62vw,220px);height:auto;max-height:92px;object-fit:contain;border:none;border-radius:10px"></div><div class="footer-brand-sub">Auto Service Center</div><p>Professional carwash, detailing, and auto maintenance.</p></div>
+    <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="#services">Acid Rain Removal</a></li><li><a href="#services">All Shine</a></li><li><a href="#services">Buffing</a></li><li><a href="#services">Ceramic Coating</a></li><li><a href="#services">Change Oil</a></li><li><a href="#services">Diagnostic Scanning</a></li><li><a href="#services">Engine Steamed Wash</a></li><li><a href="#services">Exterior Detailing</a></li><li><a href="#services">Headlight Restoration</a></li><li><a href="#services">Interior Detailing</a></li><li><a href="#services">PMS</a></li><li><a href="#services">PPF</a></li><li><a href="#services">Premium Carwash</a></li><li><a href="#services">Premium Hand Wax</a></li></ul></div>
+    <div><div class="footer-col-title">Quick Links</div><ul class="footer-links"><li><a href="#bundles">Bundles</a></li><li><a href="#vehicles">Vehicle Types</a></li><li><a href="#promos">Promos</a></li><li><a href="login.html">Login</a></li></ul></div>
+    <div><div class="footer-col-title">Dashboards</div><ul class="footer-links"><li><a href="customer.html">Customer</a></li><li><a href="staff.html">Staff</a></li><li><a href="admin.html">Admin</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2026 <span>Otokwikk</span> Auto Service Center. All rights reserved.</div></div>
+</div></footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal"><div class="modal-box">
+  <div class="modal-header"><div class="modal-title">Book a Service</div><button class="modal-close" onclick="closeBookingModal()">✕</button></div>
+  <div class="modal-body">
+    <div class="step-indicator"><div class="step-dot active" id="step1dot">1</div><div class="step-line"></div><div class="step-dot" id="step2dot">2</div><div class="step-line"></div><div class="step-dot" id="step3dot">3</div></div>
+    <div id="bookStep1">
+      <div class="form-row"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" id="b_name" placeholder="Juan dela Cruz"></div>
+      <div class="form-group"><label class="form-label">Contact Number *</label><input type="tel" class="form-input" id="b_contact" placeholder="09XX XXX XXXX"></div></div>
+      <div class="form-group"><div class="checkbox-wrap"><input type="checkbox" id="b_privacy"><label for="b_privacy">I agree to the Data Privacy Act and allow Otokwikk to use this information only for booking confirmation and service operations.</label></div></div>
+      <button class="btn-submit-booking" onclick="nextBookStep(2)">Next: Choose Vehicle & Service →</button>
+    </div>
+    <div id="bookStep2" style="display:none">
+      <div class="form-group" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="service-chip booking-mode-btn selected" data-mode="service" onclick="setBookingMode('service')">Book a Service</button>
+        <button type="button" class="service-chip booking-mode-btn" data-mode="bundle" onclick="setBookingMode('bundle')">Avail a Bundle</button>
+      </div>
+      <div id="vehicleBlocks"></div>
+      <button type="button" class="add-vehicle-btn" onclick="addVehicleBlock()">+ Add Another Vehicle</button>
+      <button class="btn-submit-booking" onclick="nextBookStep(3)" style="margin-top:1rem">Next: Choose Date & Time →</button>
+    </div>
+    <div id="bookStep3" style="display:none">
+      <div class="cal-nav"><button class="cal-nav-btn" onclick="changeBookMonth(-1)">‹</button><div class="cal-month-label" id="bookMonthLabel"></div><button class="cal-nav-btn" onclick="changeBookMonth(1)">›</button></div>
+      <table class="calendar-table"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody id="bookCalBody"></tbody></table>
+      <div class="form-group" style="margin-top:1rem"><label class="form-label">Time Slots (8AM–10PM)</label><div class="time-slots-grid" id="bookTimeSlots"></div></div>
+      <button class="btn-submit-booking" onclick="submitBooking()">✅ Confirm Booking</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- MEETING MODAL -->
+<div class="modal-overlay" id="meetingModal"><div class="modal-box">
+  <div class="modal-header"><div class="modal-title">📅 Book a Meeting</div><button class="modal-close" onclick="closeMeetingModal()">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" id="m_name" placeholder="Juan dela Cruz"></div>
+    <div class="form-group"><label class="form-label">Email Address *</label><input type="email" class="form-input" id="m_email" placeholder="juan@email.com"></div></div>
+    <div class="form-group"><label class="form-label">Contact Number *</label><input type="tel" class="form-input" id="m_contact" placeholder="09XX XXX XXXX"></div>
+    <div class="form-group"><label class="form-label">Select Date</label>
+      <div class="cal-nav"><button class="cal-nav-btn" onclick="changeMeetMonth(-1)">‹</button><div class="cal-month-label" id="meetMonthLabel"></div><button class="cal-nav-btn" onclick="changeMeetMonth(1)">›</button></div>
+      <table class="calendar-table"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody id="meetCalBody"></tbody></table>
+    </div>
+    <div class="form-group"><label class="form-label">Time Slots (8AM–6PM)</label><div class="time-slots-grid" id="meetTimeSlots"></div></div>
+    <div class="form-group"><label class="form-label">Message (Optional)</label><textarea class="form-textarea" id="m_message" placeholder="Optional note for your meeting"></textarea></div>
+    <button class="btn-submit-booking" onclick="submitMeeting()">📧 Submit Meeting Request</button>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="serviceInfoModal"><div class="modal-box">
+  <div class="modal-header"><div class="modal-title" id="serviceInfoTitle">Service Details</div><button class="modal-close" onclick="closeServiceInfo()">✕</button></div>
+  <div class="modal-body"><div id="serviceInfoBody" style="line-height:1.7;color:var(--gray-light)"></div></div>
+</div></div>
+
+<div class="success-popup" id="successPopup"><div class="success-box">
+  <div class="success-icon" id="successIcon">✅</div>
+  <div class="success-title" id="successTitle">Booking Confirmed!</div>
+  <div class="success-text" id="successText"></div>
+  <button class="btn-success-close" onclick="closeSuccess()">Close</button>
+</div></div>
+
+<button class="chatbot-fab" id="chatFab" onclick="toggleChat()" title="Chat with OtoBot">🤖</button>
+<div class="chatbot-window" id="chatWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">🤖</div>
+    <div class="chatbot-header-text"><div class="chatbot-name">OtoBot — Otokwikk AI</div><div class="chatbot-status"><div class="chatbot-status-dot"></div> Online</div></div>
+    <button style="background:none;border:none;color:var(--gray);font-size:1.1rem;cursor:pointer;margin-left:auto" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chatbot-msgs" id="chatMsgs">
+    <div class="chat-msg bot"><div class="chat-bubble">Hi! I'm OtoBot 👋 How can I help you today?<br><br>Ask about:<br>• Services & bundles<br>• Booking process<br>• Business hours</div></div>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" class="chatbot-input" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendChat()">
+    <button class="chatbot-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script src="js/app-config.js"></script>
+<script src="js/emailjs-notifications.js"></script>
+<script src="js/homepage.js"></script>
+</body>
+</html>

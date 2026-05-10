@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Customer Dashboard — Otokwikk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+<style>
+.welcome-banner { background:linear-gradient(135deg,var(--dark),rgba(232,23,13,0.08)); border:1px solid rgba(232,23,13,0.2); padding:2rem; margin-bottom:2rem; position:relative; overflow:hidden; }
+.welcome-banner::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--red),var(--red-light)); }
+.welcome-title { font-family:var(--font-display); font-size:28px; font-weight:900; text-transform:uppercase; margin-bottom:0.5rem; }
+.welcome-sub { color:var(--gray-light); font-size:14px; }
+.status-tracker { display:flex; align-items:center; gap:4px; margin-top:12px; }
+.track-step { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; }
+.track-dot { width:28px; height:28px; border-radius:50%; border:2px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--gray); transition:var(--transition); }
+.track-dot.active { background:var(--red); border-color:var(--red); color:var(--white); }
+.track-dot.done { background:rgba(34,197,94,0.2); border-color:var(--green); color:var(--green); }
+.track-label { font-family:var(--font-ui); font-size:10px; color:var(--gray); text-transform:uppercase; letter-spacing:0.5px; }
+.track-line { flex:0 0 auto; width:30px; height:2px; background:rgba(255,255,255,0.08); margin-bottom:18px; }
+.track-line.done { background:var(--green); }
+.promo-scroll { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; }
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-badge" style="padding:2px;border:none;background:transparent"><img src="assets/logo.png" alt="Otokwikk Logo" style="width:min(40vw,120px);height:auto;max-height:48px;object-fit:contain;border-radius:8px;border:none"></div>
+    <span class="role-tag">👤 Customer Portal</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-section="home" onclick="navigateTo('home')"><span class="icon">🏠</span><span class="label">Home</span></div>
+    <div class="nav-item" data-section="mybookings" onclick="navigateTo('mybookings');loadMyBookings()"><span class="icon">📋</span><span class="label">My Bookings</span></div>
+    <div class="nav-item" data-section="promos" onclick="navigateTo('promos');loadPromos()"><span class="icon">📢</span><span class="label">Promotions</span></div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-avatar">👤</div>
+    <div class="user-info"><div class="user-name" id="custName">Customer</div><div class="user-role">Customer</div></div>
+    <button class="btn-logout" onclick="logout()">⬅</button>
+  </div>
+</aside>
+<div class="main">
+  <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="topbar-title">Home</div></div>
+    <div class="topbar-actions"><div class="toggle-switch"><label class="switch-label"><input type="checkbox" class="theme-toggle-checkbox" onchange="toggleTheme()"><span class="slider"></span></label></div></div>
+  </div>
+  <div class="content">
+
+<div class="page-section active" id="section-home">
+  <div class="welcome-banner">
+    <div class="welcome-title">Welcome back, <span id="welcomeName">Customer</span>!</div>
+    <div class="welcome-sub">Manage your bookings and stay updated with our latest offers.</div>
+    <div style="margin-top:1.5rem;display:flex;gap:8px">
+      <button class="btn btn-red" onclick="openQuickBooking(false)">📋 Book a Service</button>
+      <button class="btn btn-outline" onclick="openQuickBooking(true)">🎁 Avail a Bundle</button>
+      <button class="btn btn-outline" onclick="openQuickMeeting()">📅 Book Meeting</button>
+    </div>
+  </div>
+  <div class="stats-grid" id="custStats"></div>
+  <div class="panel"><div class="panel-header"><div class="panel-title">Active Bookings</div></div>
+    <div class="panel-body" id="activeBookings"></div>
+  </div>
+  <div class="panel" style="margin-top:1.5rem"><div class="panel-header"><div class="panel-title">Latest Promotions</div></div>
+    <div class="panel-body"><div class="promo-scroll" id="homePromos"></div></div>
+  </div>
+  <div class="panel" style="margin-top:1.5rem"><div class="panel-header"><div class="panel-title">Past Client Service History</div></div>
+    <div class="panel-body"><div id="publicHistory"></div></div>
+  </div>
+</div>
+
+<div class="page-section" id="section-mybookings">
+  <div class="panel"><div class="panel-header"><div class="panel-title">Booking History</div></div>
+    <div class="panel-body"><table class="data-table"><thead><tr><th>Vehicles & Services</th><th>Date</th><th>Time</th><th>Status</th><th>Progress</th></tr></thead><tbody id="bookingsTable"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page-section" id="section-promos">
+  <div class="promo-scroll" id="promosGrid"></div>
+</div>
+
+  </div>
+</div>
+<div class="modal-overlay" id="quickBookingModal"><div class="modal-box"><div class="modal-header"><div class="modal-title" id="quickBookingTitle">Book Service</div><button class="modal-close" onclick="closeQuickBooking()">✕</button></div><div class="modal-body">
+  <div class="form-row"><div class="form-group"><label class="form-label">Vehicle Type</label><select class="form-select" id="qb_vehicle"><option value="">Select vehicle</option><optgroup label="CARS"><option>Convertible Car</option><option>Coupe/Sports Car</option><option>Hatchback Car</option><option>Jeep Car</option><option>Pick-up Car</option><option>Sedan Car</option><option>SUV Car</option><option>Van Car</option><option>Wagon Car</option></optgroup><optgroup label="MOTORCYCLES"><option>ATV Motorcycle</option><option>Cruiser/Chopper Motorcycle</option><option>Off-road/Trail Motorcycle</option><option>Scooter Motorcycle</option><option>Touring/Sports Bike Motorcycle</option><option>Underbone Motorcycle</option></optgroup></select></div><div class="form-group" id="qb_service_wrap"><label class="form-label">Service Type</label><select class="form-select" id="qb_service"></select></div></div>
+  <div class="form-group" id="qb_bundle_wrap" style="display:none"><label class="form-label">Bundle Type</label><select class="form-select" id="qb_bundle"><option value="">Select bundle</option><option>Daily Bundle</option><option>Weekly Bundle</option><option>Monthly Bundle</option><option>Otokwikk Special</option></select></div>
+  <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="qb_date" onchange="loadQuickBookingSlots()" oninput="loadQuickBookingSlots()"></div><div class="form-group"><label class="form-label">Time</label><select class="form-select" id="qb_time"><option value="">Select time</option></select></div></div>
+  <button class="btn btn-red" onclick="submitQuickBooking()" style="width:100%;justify-content:center">Submit Booking</button>
+</div></div></div>
+<div class="modal-overlay" id="quickMeetingModal"><div class="modal-box"><div class="modal-header"><div class="modal-title">Book Meeting</div><button class="modal-close" onclick="closeQuickMeeting()">✕</button></div><div class="modal-body">
+  <div class="form-group"><label class="form-label">Gmail</label><input class="form-input" id="qm_gmail" placeholder="sample@gmail.com"></div>
+  <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="qm_date" onchange="loadQuickMeetingSlots()" oninput="loadQuickMeetingSlots()"></div><div class="form-group"><label class="form-label">Time</label><select class="form-select" id="qm_time"><option value="">Select time</option></select></div></div>
+  <button class="btn btn-red" onclick="submitQuickMeeting()" style="width:100%;justify-content:center">Submit Meeting</button>
+</div></div></div>
+<script src="js/app-config.js"></script>
+<script src="js/dashboard-common.js"></script>
+<script src="js/emailjs-notifications.js"></script>
+<script>
+if (!checkAuth('customer')) throw 'Unauthorized';
+const name = CURRENT_USER.fullName || 'Customer';
+document.getElementById('custName').textContent = name;
+document.getElementById('welcomeName').textContent = name.split(' ')[0];
+loadHome();
+let quickBookingMode = 'service';
+const quickServices = ['Acid Rain Removal','All Shine','Buffing','Ceramic Coating','Change Oil','Diagnostic Scanning','Engine Steamed Wash','Exterior Detailing','Headlight Restoration','Interior Detailing','PMS','PPF','Premium Carwash','Premium Hand Wax'];
+document.getElementById('qb_service').innerHTML = '<option value=\"\">Select service</option>' + quickServices.map((s)=>`<option>${s}</option>`).join('');
+
+const STATUSES = ['pending','confirmed','waiting','washing','drying','completed'];
+function trackHTML(status) {
+  const idx = STATUSES.indexOf(status);
+  return '<div class="status-tracker">' + STATUSES.map((s, i) => {
+    const done = i < idx; const active = i === idx;
+    return (i > 0 ? `<div class="track-line${done||active?' done':''}"></div>` : '') +
+      `<div class="track-step"><div class="track-dot${done?' done':''}${active?' active':''}">${done?'✓':i+1}</div><div class="track-label">${s}</div></div>`;
+  }).join('') + '</div>';
+}
+
+async function loadHome() {
+  try {
+    const bookings = await api('/bookings');
+    const active = bookings.filter(b => !['completed','rejected','cancelled'].includes(b.status));
+    const completed = bookings.filter(b => b.status === 'completed').length;
+    document.getElementById('custStats').innerHTML = `
+      <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-label">Total Bookings</div><div class="stat-value">${bookings.length}</div></div>
+      <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-label">Active</div><div class="stat-value">${active.length}</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-label">Completed</div><div class="stat-value">${completed}</div></div>
+    `;
+    document.getElementById('activeBookings').innerHTML = active.length ? active.map(b => {
+      const v = (b.vehicles||[]).map(v => v.vehicleType).join(', ');
+      return `<div style="border:1px solid rgba(255,255,255,0.06);padding:1rem;margin-bottom:1rem;border-radius:4px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="name">${v||'Service'}</span><span class="${statusClass(b.status)}">${b.status}</span></div>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:12px">📅 ${b.date} at ${b.time}</div>
+        ${trackHTML(b.status)}</div>`;
+    }).join('') : '<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No active bookings. Book a service to get started!</div></div>';
+    loadHomePromos();
+    loadPublicHistory();
+  } catch(e) { console.log(e); }
+}
+
+async function loadHomePromos() {
+  try {
+    const promos = await api('/promos');
+    document.getElementById('homePromos').innerHTML = promos.slice(0,3).map(p => `
+      <div class="promo-card-dash">${p.imageData ? `<img src="${p.imageData}" class="promo-card-img" alt="${p.title}">` : `<div class="promo-card-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--red);opacity:0.3">🎉</div>`}
+        <div class="promo-card-body"><div class="promo-card-tag">${p.tag}</div><div class="promo-card-title">${p.title}</div><div class="promo-card-desc">${p.description}</div></div></div>
+    `).join('') || '<div class="empty-state"><div class="empty-text">No promotions right now</div></div>';
+  } catch(e) {}
+}
+
+async function loadMyBookings() {
+  try {
+    const bookings = await api('/bookings');
+    document.getElementById('bookingsTable').innerHTML = bookings.map(b => {
+      const v = (b.vehicles||[]).map(v=>`${v.vehicleType}: ${(v.services||[]).join(', ')||v.bundle||'—'}`).join('<br>');
+      return `<tr><td style="font-size:12px">${v||'N/A'}</td><td>${b.date}</td><td>${b.time}</td><td><span class="${statusClass(b.status)}">${b.status}</span></td><td style="min-width:250px">${trackHTML(b.status)}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--gray)">No bookings yet</td></tr>';
+  } catch(e) { console.log(e); }
+}
+
+async function loadPromos() {
+  try {
+    const promos = await api('/promos');
+    document.getElementById('promosGrid').innerHTML = promos.map(p => `
+      <div class="promo-card-dash">${p.imageData ? `<img src="${p.imageData}" class="promo-card-img" alt="${p.title}">` : `<div class="promo-card-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--red);opacity:0.3">🎉</div>`}
+        <div class="promo-card-body"><div class="promo-card-tag">${p.tag}</div><div class="promo-card-title">${p.title}</div><div class="promo-card-desc">${p.description}</div></div></div>
+    `).join('') || '<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-text">No promotions right now</div></div>';
+  } catch(e) { console.log(e); }
+}
+
+async function loadPublicHistory() {
+  try {
+    const items = await api('/bookings/history/public');
+    document.getElementById('publicHistory').innerHTML = items.map(item => `
+      <div style="border:1px solid rgba(255,255,255,0.06);padding:1rem;margin-bottom:0.75rem;border-radius:4px">
+        <div style="font-size:12px;color:var(--gray-light)">${new Date(item.accomplishedAt || item.date).toLocaleString()}</div>
+        <div style="font-weight:700;margin-top:4px">${(item.vehicleTypes || []).join(', ') || 'Vehicle serviced'}</div>
+        <div style="font-size:12px;color:var(--gray)">${(item.services || []).join(', ') || 'Bundle service'}</div>
+      </div>
+    `).join('') || '<div class="empty-state"><div class="empty-text">No completed service history yet.</div></div>';
+  } catch (e) {
+    document.getElementById('publicHistory').innerHTML = '<div class="empty-state"><div class="empty-text">Service history unavailable right now.</div></div>';
+  }
+}
+function openQuickBooking(bundleOnly) {
+  quickBookingMode = bundleOnly ? 'bundle' : 'service';
+  document.getElementById('quickBookingTitle').textContent = bundleOnly ? 'Avail Bundle' : 'Book Service';
+  document.getElementById('qb_bundle_wrap').style.display = bundleOnly ? 'block' : 'none';
+  document.getElementById('qb_service_wrap').style.display = bundleOnly ? 'none' : 'block';
+  document.getElementById('qb_vehicle').value = '';
+  document.getElementById('qb_service').value = '';
+  document.getElementById('qb_bundle').value = '';
+  document.getElementById('qb_date').value = '';
+  document.getElementById('qb_time').innerHTML = '<option value="">Select time</option>';
+  document.getElementById('qb_time').value = '';
+  document.getElementById('quickBookingModal').classList.add('open');
+  loadQuickBookingSlots();
+}
+function closeQuickBooking() { document.getElementById('quickBookingModal').classList.remove('open'); }
+async function loadQuickBookingSlots() {
+  const dateVal = document.getElementById('qb_date').value;
+  const selectedTime = document.getElementById('qb_time').value;
+  const slots = ['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM','9:00 PM','10:00 PM'];
+  let counts = {};
+  if (dateVal) {
+    try { counts = await api('/bookings/slots/' + new Date(dateVal).toDateString()); } catch (e) {}
+  }
+  const select = document.getElementById('qb_time');
+  if (!dateVal) {
+    select.innerHTML = '<option value="">Select time</option>' + slots.map((s)=>`<option value="" disabled>${s}</option>`).join('');
+    select.value = '';
+    return;
+  }
+  const availableSlots = slots.map((s)=> `<option value="${s}"${(counts[s] || 0) >= 3 ? ' disabled' : ''}>${s}${(counts[s] || 0) >= 3 ? ' (Full)' : ''}</option>`).join('');
+  select.innerHTML = '<option value="">Select time</option>' + availableSlots;
+  if (selectedTime && slots.includes(selectedTime) && (counts[selectedTime] || 0) < 3) {
+    select.value = selectedTime;
+  } else {
+    select.value = '';
+  }
+}
+async function submitQuickBooking() {
+  const btn = document.activeElement;
+  const dateVal = document.getElementById('qb_date').value;
+  const time = document.getElementById('qb_time').value.trim();
+  const vehicleType = document.getElementById('qb_vehicle').value.trim();
+  const bundle = document.getElementById('qb_bundle').value.trim();
+  const service = document.getElementById('qb_service').value.trim();
+  const services = service ? [service] : [];
+  if (!dateVal || !time || !vehicleType) return alert('Please fill required fields');
+  if (!isValidContactNo(CURRENT_USER.contactNo)) return alert('Contact number must be exactly 11 digits');
+  if (quickBookingMode === 'service' && !services.length) return alert('Please select a service type');
+  if (quickBookingMode === 'bundle' && !bundle) return alert('Please select a bundle type');
+  try {
+    setButtonLoading(btn, true);
+    await api('/bookings', { method:'POST', body: JSON.stringify({ fullName: CURRENT_USER.fullName, contactNo: CURRENT_USER.contactNo, date: new Date(dateVal).toDateString(), time, vehicles: [{ vehicleType, bundle: quickBookingMode === 'bundle' ? bundle : '', services: quickBookingMode === 'service' ? services : [] }] }) });
+    closeQuickBooking();
+    showToast('Booking submitted. Awaiting admin/staff confirmation.');
+    loadHome(); loadMyBookings();
+  } catch (e) {
+    alert(e?.message || 'Booking submission failed.');
+  } finally { setButtonLoading(btn, false); }
+}
+function openQuickMeeting() {
+  document.getElementById('qm_gmail').value = '';
+  document.getElementById('qm_date').value = '';
+  document.getElementById('qm_time').innerHTML = '<option value="">Select time</option>';
+  document.getElementById('qm_time').value = '';
+  document.getElementById('quickMeetingModal').classList.add('open');
+  loadQuickMeetingSlots();
+}
+function closeQuickMeeting() { document.getElementById('quickMeetingModal').classList.remove('open'); }
+function isSlotPast(slot, dateVal) {
+  if (!dateVal) return false;
+  const [time, meridiem] = slot.split(' ');
+  const [hour, minute] = time.split(':').map(Number);
+  const normalizedHour = meridiem === 'PM' && hour !== 12 ? hour + 12 : meridiem === 'AM' && hour === 12 ? 0 : hour;
+  const selectedDate = new Date(dateVal);
+  const now = new Date();
+  if (selectedDate.toDateString() !== now.toDateString()) return false;
+  const slotDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), normalizedHour, minute);
+  return slotDate.getTime() <= now.getTime();
+}
+async function loadQuickMeetingSlots() {
+  const dateVal = document.getElementById('qm_date').value;
+  const selectedTime = document.getElementById('qm_time').value;
+  const slots = ['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM'];
+  let bookedSlots = [];
+  if (dateVal) {
+    try { bookedSlots = await api('/meetings/slots/' + new Date(dateVal).toDateString()); } catch (e) {}
+  }
+  const select = document.getElementById('qm_time');
+  if (!dateVal) {
+    select.innerHTML = '<option value="">Select time</option>' + slots.map((s)=>`<option value="" disabled>${s}</option>`).join('');
+    select.value = '';
+    return;
+  }
+  const options = slots.map((s)=>{
+    const isPast = isSlotPast(s, dateVal);
+    const isBooked = bookedSlots.includes(s);
+    const disabled = isBooked || isPast;
+    return `<option value="${s}"${disabled ? ' disabled' : ''}>${s}${isBooked ? ' (Taken)' : isPast ? ' (Past)' : ''}</option>`;
+  }).join('');
+  select.innerHTML = '<option value="">Select time</option>' + options;
+  if (selectedTime && slots.includes(selectedTime) && !bookedSlots.includes(selectedTime) && !isSlotPast(selectedTime, dateVal)) {
+    select.value = selectedTime;
+  } else {
+    select.value = '';
+  }
+}
+async function submitQuickMeeting() {
+  const btn = document.activeElement;
+  const gmail = document.getElementById('qm_gmail').value.trim();
+  const dateVal = document.getElementById('qm_date').value;
+  const time = document.getElementById('qm_time').value.trim();
+  if (!gmail || !dateVal || !time) return alert('Please fill required fields');
+  if (!isValidGmail(gmail)) return alert('Email must end with @gmail.com');
+  if (!isValidContactNo(CURRENT_USER.contactNo)) return alert('Contact number must be exactly 11 digits');
+  try {
+    setButtonLoading(btn, true);
+    const meetingData = { fullName: CURRENT_USER.fullName, gmail, contactNo: CURRENT_USER.contactNo, date: new Date(dateVal).toDateString(), time };
+    const result = await api('/meetings', { method:'POST', body: JSON.stringify(meetingData) });
+    let emailSent = !!result.emailSent;
+    if (!emailSent && typeof sendMeetingNotificationEmail === 'function') {
+      try {
+        await sendMeetingNotificationEmail({ ...meetingData, status: result.status || 'pending' });
+        emailSent = true;
+      } catch (emailErr) {
+        console.warn('Meeting saved, but EmailJS notification failed:', emailErr);
+      }
+    }
+    closeQuickMeeting();
+    showToast(emailSent ? 'Meeting submitted and email sent.' : 'Meeting submitted, but email notification was not sent.');
+  } catch (e) {
+    alert(e?.message || 'Meeting submission failed.');
+  } finally { setButtonLoading(btn, false); }
+}
+document.querySelectorAll('.modal-overlay').forEach((m)=>m.addEventListener('click',(e)=>{ if (e.target===m) m.classList.remove('open'); }));
+setInterval(() => {
+  if (document.getElementById('section-home').classList.contains('active')) loadHome();
+  if (document.getElementById('section-mybookings').classList.contains('active')) loadMyBookings();
+  if (document.getElementById('section-promos').classList.contains('active')) loadPromos();
+}, 3000);
+</script>
+</body>
+</html>
